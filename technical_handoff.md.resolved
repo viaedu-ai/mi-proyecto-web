@@ -1,0 +1,307 @@
+# ViaEdu — Resumen Técnico para Handoff de Agente
+
+## 1. Visión General del Proyecto
+
+**Qué es:** Landing page completa para ViaEdu, agencia que acompaña a estudiantes colombianos a estudiar un grado universitario en España.
+
+**Stack:** Vanilla HTML + CSS + JS. Sin frameworks ni dependencias externas. Solo Google Fonts (Playfair Display + DM Sans).
+
+**Archivos del proyecto** (`/Users/samuelalvarez/ViaEdu/`):
+
+| Archivo | Tamaño | Función |
+|---------|--------|---------|
+| [index.html](file:///Users/samuelalvarez/ViaEdu/index.html) | ~1003 líneas | Estructura, copy y SEO |
+| [styles.css](file:///Users/samuelalvarez/ViaEdu/styles.css) | ~2209 líneas | Design system completo |
+| [script.js](file:///Users/samuelalvarez/ViaEdu/script.js) | ~370 líneas | Toda la interactividad |
+| [hero-student.png](file:///Users/samuelalvarez/ViaEdu/hero-student.png) | Imagen | Hero generada con IA |
+
+---
+
+## 2. Arquitectura HTML — 13 Secciones
+
+La página es un single-page con scroll vertical. Cada sección tiene un `id` para anclaje. El orden es crucial para el flujo de conversión:
+
+```
+urgency-banner (top bar)
+├── #navbar (fixed, sticky)
+├── #hero (above the fold, 2 columnas)
+├── #social-proof (fondo azul #13265D, pills de ciudades)
+├── #el-problema (3 cards de empatía)
+├── #como-funciona (timeline 5 pasos)
+├── #paquetes (5 pricing cards + tabla comparativa)
+├── #testimonios (3 tarjetas + video placeholder)
+├── #simulador (calculadora interactiva)
+├── #sobre-viaedu (fondo azul, misión y valores)
+├── #faq (7 preguntas, accordion)
+├── #final-cta (gradiente, CTA principal + formulario email)
+├── #blog (3 artículos preview)
+└── #footer (4 columnas)
+```
+
+**Elementos transversales (siempre visibles):**
+- `#scrollProgress` — Barra dorada arriba del viewport (3px)
+- `.whatsapp-float` — Botón flotante fijo inferior-derecha
+- `#cookieBanner` — Banner inferior, aparece a los 2s, persiste en `localStorage`
+- `#diagnosticModal` — Modal overlay con formulario completo de diagnóstico
+
+**IDs clave para interacciones:**
+
+| ID | Elemento | Disparado por |
+|----|----------|--------------|
+| `#diagnosticModal` | Modal de formulario | Todos los `.open-modal` y `#navCta` |
+| `#simResult` | Panel de resultados del simulador | Cuando los 4 inputs del simulador están completos |
+| `#comparisonTable` | Tabla comparativa de paquetes | `#toggleComparison` |
+| `#urgencyBanner` | Banner de urgencia | Se cierra con `#closeBanner` |
+| `#cookieBanner` | Cookie consent | Se acepta con `#acceptCookies` |
+
+---
+
+## 3. Design System CSS — Decisiones Clave
+
+### 3.1 Variables de Marca (`:root`)
+
+```css
+/* Colores — sin excepciones */
+--color-bg:        #FFFFFF;     /* Fondo principal */
+--color-primary:   #13265D;     /* Azul profundo */
+--color-accent:    #D2A035;     /* Dorado ámbar */
+--color-text:      #0D1B2A;     /* Texto principal */
+--color-text-secondary: #4B5563; /* Texto secundario */
+--color-surface:   #EEF3FF;     /* Fondos alternos, cards */
+--color-dark:      #0D1B2A;     /* Footer, dark blocks */
+--color-whatsapp:  #25D366;     /* WhatsApp */
+
+/* Tipografía */
+--font-heading: 'Playfair Display', 'Lora', Georgia, serif;
+--font-body:    'DM Sans', 'Inter', system-ui, sans-serif;
+
+/* Tamaños tipográficos responsivos con clamp() */
+--fs-hero:  clamp(2rem, 5vw, 3.5rem);
+--fs-h2:    clamp(1.6rem, 3.5vw, 2.5rem);
+--fs-h3:    clamp(1.15rem, 2.2vw, 1.5rem);
+--fs-body:  clamp(0.95rem, 1.1vw, 1.125rem);
+
+/* Spacing */
+--space-section: clamp(3.5rem, 8vw, 7rem);
+--container-max: 1200px;
+
+/* Transiciones (3 niveles) */
+--transition-fast: 0.2s ease;
+--transition-base: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+--transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+```
+
+### 3.2 Sistema de Botones
+
+4 variantes, todas con `overflow: hidden` + pseudo-elemento `::before` para efecto de fill:
+
+| Clase | Uso | Hover |
+|-------|-----|-------|
+| `.btn-primary` | CTAs principales | Fill dorado de izquierda a derecha |
+| `.btn-accent` | CTA destacado (fondo dorado) | Fill azul de derecha a izquierda |
+| `.btn-ghost` | Links inline ("Ver cómo funciona →") | Color dorado + flecha se mueve 5px |
+| `.btn-whatsapp` | Botón de WhatsApp | Oscurece verde |
+
+### 3.3 Responsive — Mobile-First
+
+3 breakpoints:
+
+```css
+/* Base: mobile (390px+) — estilos por defecto */
+
+@media (min-width: 768px)  {
+  /* Tablet: grids a 2-3 columnas */
+  .problem-grid:        3 cols
+  .pricing-grid:        2 cols
+  .testimonials-grid:   3 cols
+  .blog-grid:           3 cols
+  .footer-grid:         2 cols
+}
+
+@media (min-width: 1024px) {
+  /* Desktop: navbar links visibles, hero 2 cols, timeline horizontal */
+  .hamburger:           hidden
+  .navbar-links/ctas:   visible
+  .hero:                flex-row 55/45
+  .timeline:            horizontal
+  .footer-grid:         4 cols
+}
+
+@media (min-width: 1200px) {
+  /* Desktop grande: pricing 5 cols, card destacada con scale */
+  .pricing-grid:        5 cols
+  .pricing-card.featured: scale(1.03)
+}
+```
+
+### 3.4 Animaciones
+
+- **Hero stagger:** `@keyframes fadeSlideUp` con delays secuenciales (0.2s → 0.35s → 0.5s → 0.65s) para h1 → subtitle → CTAs → stats
+- **Scroll reveal:** Clase `.fade-in` (opacity 0, translateY 24px) → `.fade-in.visible` (opacity 1, translateY 0). Controlado por IntersectionObserver en JS
+- **Stagger children:** `.stagger-children .fade-in:nth-child(n)` con transition-delay incremental (+0.07s por hijo)
+- **Problem cards:** Borde dorado izquierdo (`::before` con `scaleY(0)` → `scaleY(1)` en hover)
+- **Pricing card featured:** `transform: scale(1.03)` en ≥1200px
+
+### 3.5 Decisiones de Diseño Relevantes
+
+1. **Glassmorphism** en el floating card del hero: `backdrop-filter: blur(16px)` + fondo `rgba(255,255,255,0.85)` + borde blanco semitransparente
+2. **Navbar con backdrop-filter:** cuando scrollea >80px, aplica `rgba(255,255,255,0.97)` + `blur(10px)` para efecto cristal
+3. **Secciones con contraste:** alternan entre fondo blanco, `#EEF3FF` (surface), y `#13265D` (primario) para crear ritmo visual
+4. **Mobile menu:** panel lateral desde la derecha con overlay oscuro. Se cierra con overlay click, link click, o Escape
+5. **Blog images:** las 3 imágenes de blog usan gradientes CSS como fallback (`#blogImg1`, `#blogImg2`, `#blogImg3`) porque la generación de imágenes falló por capacidad. Se pueden reemplazar con `<img>` reales dentro del `.blog-card-image`
+
+---
+
+## 4. Lógica de `script.js` — 12 Módulos
+
+Todo envuelto en un solo `DOMContentLoaded`. Las referencias a elementos se cachean al inicio. Estructura modular por comentarios numerados:
+
+### 4.1 Scroll Progress Bar (`updateScrollProgress`)
+```
+scrollTop / (scrollHeight - innerHeight) * 100 → width del #scrollProgress
+```
+Actualizado vía `requestAnimationFrame` throttling (variable `ticking`).
+
+### 4.2 Navbar Scroll (`handleNavbarScroll`)
+```
+scrollY > 80 → navbar.classList.add('scrolled')
+```
+Se ejecuta en el mismo RAF que el progress bar.
+
+### 4.3 Mobile Menu (`openMobileMenu` / `closeMobileMenu`)
+- Toggle hamburger ↔ X (clases `.active` en hamburger, `.open` en menu, `.active` en overlay)
+- `document.body.style.overflow = 'hidden'` para bloquear scroll
+- Se cierra con: overlay click, link click, tecla Escape
+
+### 4.4 Urgency Banner
+Click en `#closeBanner` → `urgencyBanner.classList.add('hidden')` + quita `.has-banner` de navbar.
+
+### 4.5 Intersection Observer — Fade-In Animations
+```javascript
+new IntersectionObserver(callback, {
+  threshold: 0.1,
+  rootMargin: '0px 0px -40px 0px'  // dispara 40px antes del viewport bottom
+})
+```
+Observa todos los `.fade-in`, añade `.visible`, y deja de observar (`unobserve`) tras activar.
+
+### 4.6 Animated Counter
+Segundo IntersectionObserver (`threshold: 0.5`) para `.counter-number`. Usa `data-target` como valor objetivo. Animación con `ease-out cubic (1 - (1-t)³)` durante 1500ms vía `requestAnimationFrame`.
+
+### 4.7 FAQ Accordion
+Click en `.faq-question` → toggle `.open` en el `.faq-item` padre. Cierra todos los demás antes de abrir el actual (behavior exclusivo). Actualiza `aria-expanded`. La animación CSS usa `max-height: 0` → `max-height: 500px` con transición.
+
+### 4.8 Comparison Table Toggle
+Click en `#toggleComparison` → toggle `.open` en `#comparisonTable`. Cambia texto del botón entre "Ver comparación..." y "Ocultar comparación". CSS usa `max-height: 0` → `max-height: 2000px`.
+
+### 4.9 Diagnostic Modal (`openDiagnosticModal` / `closeDiagnosticModal`)
+- **Triggers:** Todos los elementos con `.open-modal` + `#navCta`
+- **Cierre:** `#closeModal` button, click en overlay (fuera del `modal-content`), tecla Escape
+- **Submit:** Previene default, reemplaza contenido del modal por mensaje de confirmación con emoji 🎉
+- `document.body.style.overflow` controlado para bloquear scroll
+
+### 4.10 Cookie Banner
+- Verifica `localStorage.getItem('viaedu-cookies')`
+- Si no existe, muestra el banner a los 2000ms con `setTimeout`
+- Al aceptar, guarda en `localStorage` y oculta
+
+### 4.11 Cost Simulator (`calculateCost`)
+**La pieza más compleja.** Escucha `change` en todos los radio buttons e inputs del simulador.
+
+**Lógica:**
+1. Lee los 4 valores: `city`, `uniType`, `duration`, `housing`
+2. Si alguno falta, sale sin hacer nada
+3. Busca rangos en los objetos de datos:
+
+```javascript
+// Matrículas anuales
+tuitionData = {
+  publica:  { min: 800,  max: 2500  },
+  privada:  { min: 5000, max: 15000 },
+  nosabe:   { min: 800,  max: 15000 }
+}
+
+// Alquileres mensuales por ciudad
+rentData = {
+  madrid:    { min: 450, max: 750 },
+  barcelona: { min: 450, max: 700 },
+  valencia:  { min: 300, max: 500 },
+  sevilla:   { min: 280, max: 450 },
+  malaga:    { min: 300, max: 500 },
+  otra:      { min: 250, max: 450 }
+}
+
+// Fijos
+food     = { min: 250, max: 400 }   // por mes
+tramites = { min: 350, max: 600 }   // una vez
+viaedu   = { min: 800, max: 1800 }  // honorarios
+```
+
+4. Si `housing === 'si'`, rent = 0
+5. Calcula anualizando los mensuales (×12)
+6. Total = matrícula + rent_annual + food_annual + trámites + viaedu
+7. Formatea números con `toLocaleString('es-ES')` y actualiza el DOM
+8. Scroll suave al resultado
+
+### 4.12 Smooth Scroll
+Todos los `a[href^="#"]` reciben listener que hace `scrollIntoView({ behavior: 'smooth' })`.
+
+---
+
+## 5. SEO Implementado
+
+```html
+<title>ViaEdu — Estudiar un grado universitario en España 
+       siendo colombiano | Tu camino a Europa</title>
+<meta name="description" content="ViaEdu acompaña a estudiantes 
+  colombianos en todo el proceso para estudiar un grado 
+  universitario en España...">
+<meta name="keywords" content="estudiar en España siendo 
+  colombiano, grado universitario en España desde Colombia, 
+  visado estudiante España para colombianos...">
+```
+
+- Open Graph y Twitter Card configurados
+- Favicon emoji 🎓 inline SVG
+- `<html lang="es">`
+- H1 único en hero con keywords naturales
+- H2 en cada sección con términos SEO integrados
+
+---
+
+## 6. Prompt de Generación de Imagen Hero
+
+Se usó `generate_image` con este prompt (imagen guardada como `hero-student.png`):
+
+> "A confident young Latin American college student, female, age 20, standing in front of classic Spanish university architecture with golden sandstone columns and arches. She's wearing a casual but stylish outfit, holding a laptop, smiling warmly. The lighting is warm golden hour. The background shows a beautiful European campus courtyard with some other students walking. Clean, editorial photography style, high quality, professional quality portrait photo. Color palette: warm amber tones, deep blue sky, white architecture details."
+
+Se intentaron generar 3 imágenes adicionales para los blog cards (guía de admisión, comparativa de ciudades, visado) pero fallaron por capacidad del servicio. Se usaron **gradientes CSS de marca + emojis** como fallback visual.
+
+---
+
+## 7. Estado Actual y Pendientes
+
+### ✅ Completado
+- Las 13 secciones con copy final
+- Design system completo responsive (390px → 1200px+)
+- Todas las interacciones funcionales (verificado en browser)
+- SEO base implementado
+- Imagen hero generada e integrada
+
+### 🔲 Pendiente / Mejoras posibles
+- **Imágenes de blog:** reemplazar gradientes CSS por fotos/ilustraciones reales
+- **Fotos de testimonios:** los avatares usan iniciales; reemplazar por fotos circulares reales
+- **Video testimonial:** el placeholder solo tiene botón play; integrar iframe de YouTube/Vimeo
+- **Formularios funcionales:** los `submit` solo muestran confirmación visual en el DOM. Falta integrar backend (Formspree, Google Forms, API propia)
+- **WhatsApp link:** actualmente apunta a `wa.me/34600000000` — reemplazar con número real
+- **Mobile burger test:** verificado visualmente que el hamburger aparece y funciona, pero no se hizo test completo en viewport 390px
+- **Analytics:** no se ha integrado Google Analytics ni Meta Pixel
+- **Lazy loading:** las imágenes below-the-fold no tienen `loading="lazy"` (solo hay 1 imagen real actualmente)
+- **Blog cards:** podrían tener links a artículos reales cuando existan
+
+### 📁 Convenciones para el siguiente agente
+- Todos los selectores CSS usan BEM informal: `.component-element` 
+- Las clases de utilidad de animación son `.fade-in` (añadir a cualquier elemento que deba animarse al scroll) y `.stagger-children` (en el padre para escalonar hijos)
+- Para abrir el modal de diagnóstico, simplemente añade la clase `.open-modal` a cualquier elemento clickeable
+- Los colores NUNCA se usan hardcodeados — siempre vía `var(--color-*)` 
+- Los breakpoints son mobile-first: escribir el CSS base para mobile y usar `min-width` para desktop

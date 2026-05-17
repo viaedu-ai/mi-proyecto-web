@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViaEdu — Estudiar un grado universitario en España siendo colombiano | Tu camino a Europa</title>
+    <meta name="description"
+        content="ViaEdu acompaña a estudiantes colombianos en todo el proceso para estudiar un grado universitario en España. Asesoría de admisión, visado, llegada y más. Diagnóstico gratuito.">
+    <meta name="keywords"
+        content="estudiar en España siendo colombiano, grado universitario en España desde Colombia, visado estudiante España para colombianos, agencia estudiar en España, universidades españolas para colombianos">
+    <meta property="og:title" content="ViaEdu — Tu grado universitario en España">
+    <meta property="og:description"
+        content="Acompañamos a estudiantes colombianos desde la primera pregunta hasta el primer día de clases en una universidad española.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+    <link rel="apple-touch-icon" href="./assets/logo.png">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Urgency Banner -->
+    <div class="urgency-banner" id="urgencyBanner">
+        ⏰ Los plazos de preinscripción para el curso 2025–26 están abiertos.
+        <a href="#final-cta">Ver mi situación →</a>
+        <span class="close-banner" id="closeBanner">&times;</span>
+    </div>
+
+    <!-- ============================================
+       SECTION 0 — NAVBAR
+       ============================================ -->
+    <nav class="navbar has-banner" id="navbar">
+        <div class="container">
+            <a href="#" class="navbar-logo"><img src="./assets/logo.png" alt="Logo Viiaedu" class="logo-img"
+                    id="logo-header"></a>
+
+            <div class="navbar-links">
+                <a href="#como-funciona">Cómo funciona</a>
+                <a href="#paquetes">Nuestros Paquetes</a>
+                <a href="#testimonios">Resultados</a>
+                <a href="#blog">Blog</a>
+                <a href="#sobre-viaedu">Sobre ViaEdu</a>
+            </div>
+
+            <div class="navbar-ctas">
+                <a href="#final-cta" class="link-session">Sesión Gratuita</a>
+                <a href="#" class="btn btn-primary" id="navCta">Empieza Aquí</a>
+            </div>
+
+            <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#como-funciona" class="mobile-link">Cómo funciona</a>
+        <a href="#paquetes" class="mobile-link">Nuestros Paquetes</a>
+        <a href="#testimonios" class="mobile-link">Resultados</a>
+        <a href="#blog" class="mobile-link">Blog</a>
+        <a href="#sobre-viaedu" class="mobile-link">Sobre ViaEdu</a>
+        <a href="#final-cta" class="mobile-link">Sesión Gratuita</a>
+        <a href="#" class="btn btn-primary open-modal">Empieza Aquí</a>
+    </div>
+
+    <!-- ============================================
+       SECTION 1 — HERO
+       ============================================ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-shape"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Tu grado universitario en España.<br>Sin perderte en el camino.</h1>
+                <p class="hero-subtitle">Acompañamos a estudiantes colombianos desde la primera pregunta hasta el primer
+                    día de clases. Especialistas. Sin letra pequeña.</p>
+                <div class="hero-ctas">
+                    <a href="#" class="btn btn-primary open-modal">Reserva tu Diagnóstico Gratuito</a>
+                    <a href="#como-funciona" class="btn btn-ghost">Ver cómo funciona <span class="arrow">→</span></a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="stat-icon">🎓</span>
+                        <span>+150 estudiantes acompañados</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-icon">⭐</span>
+                        <span>4.9/5 valoración media</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-icon">🇪🇸</span>
+                        <span>Operamos en toda España</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-wrapper" id="heroImage">
+                    <img src="hero-student.png"
+                        alt="Estudiante latinoamericana confiada frente a una universidad española" loading="eager">
+                    <div class="hero-image-overlay"></div>
+                </div>
+                <div class="hero-floating-card">
+                    <div class="card-name">Daniela, 20 años</div>
+                    <div class="card-route">Bogotá → Universidad de Valencia</div>
+                    <div class="card-degree">Grado en ADE <span class="checkmark">✓</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       SECTION 2 — SOCIAL PROOF BAR
+       ============================================ -->
+    <section class="social-proof" id="social-proof">
+        <div class="container">
+            <h2 class="fade-in">Estudiantes de estas ciudades ya están en España con nosotros</h2>
+            <div class="city-pills stagger-children">
+                <span class="city-pill fade-in">Bogotá</span>
+                <span class="city-pill fade-in">Medellín</span>
+                <span class="city-pill fade-in">Cali</span>
+                <span class="city-pill fade-in">Barranquilla</span>
+                <span class="city-pill fade-in">Bucaramanga</span>
+                <span class="city-pill fade-in">Pereira</span>
+                <span class="city-pill fade-in">Manizales</span>
+                <span class="city-pill fade-in">Cartagena</span>
+            </div>
+            <p class="social-proof-counter fade-in">
+                En este momento, <span class="counter-number" data-target="23">0</span> familias colombianas están en
+                proceso con ViaEdu
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================================
+       SECTION 3 — THE PROBLEM
+       ============================================ -->
+    <section class="problem-section" id="el-problema">
+        <div class="container">
+            <h2 class="text-center fade-in">Sabemos exactamente qué estás sintiendo<br>ahora mismo.</h2>
+            <div class="problem-grid stagger-children">
+                <!-- Card 1 -->
+                <div class="problem-card fade-in">
+                    <div class="card-icon">🌀</div>
+                    <h3>Información por todos lados, claridad en ningún lado</h3>
+                    <p>¿PCE o UNEDasiss? ¿Homologación o acreditación? ¿Pública o privada? El sistema español tiene
+                        rutas distintas según tu perfil. Nosotros las conocemos todas.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="problem-card fade-in">
+                    <div class="card-icon">📋</div>
+                    <h3>Los trámites parecen diseñados para hacerte rendir</h3>
+                    <p>Visado, apostillas, traducciones, preinscripción, matrícula. Cada paso tiene fechas, documentos y
+                        errores que pueden costarte un año. Nosotros hacemos que no te cuesten nada.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="problem-card fade-in">
+                    <div class="card-icon">📍</div>
+                    <h3>Llegar a un país nuevo sin red de apoyo da miedo. Lo entendemos.</h3>
+                    <p>Alojamiento, empadronamiento, TIE, cuenta bancaria, SIM, seguro. El primer mes en España puede
+                        ser abrumador — o puede ser emocionante. Depende de si llegas acompañado.</p>
+                </div>
+            </div>
+            <div class="problem-cta fade-in">
+                <a href="#" class="btn btn-ghost open-modal">¿Te identificas? Cuéntanos tu caso <span
+                        class="arrow">→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       SECTION 4 — HOW IT WORKS
+       ============================================ -->
+    <section class="process-section" id="como-funciona">
+        <div class="container">
+            <h2 class="fade-in">Tu ruta para estudiar en España. Paso a paso. Sin sorpresas.</h2>
+            <div class="timeline stagger-children">
+                <!-- Step 1 -->
+                <div class="timeline-step fade-in">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>Explora</h3>
+                        <p>Diagnóstico gratuito de 20 minutos. Analizamos tu perfil, tus opciones reales y resolvemos
+                            tus primeras dudas. Sin compromiso.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="timeline-step fade-in">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>Define</h3>
+                        <p>Elegimos juntos el grado, las universidades y la ciudad. Con simulaciones reales de coste
+                            total. Sin letra pequeña.</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="timeline-step fade-in">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>Accede</h3>
+                        <p>Te acompañamos en toda la documentación de acceso. Homologación si aplica, preinscripción,
+                            estrategia para públicas y privadas.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="timeline-step fade-in">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h3>Vuela</h3>
+                        <p>Visado estudiante gestionado correctamente desde el primer intento. Checklist personalizada,
+                            revisión de documentos, preparación para la cita consular.</p>
+                    </div>
+                </div>
+                <!-- Step 5 -->
+                <div class="timeline-step fade-in">
+                    <div class="timeline-number">5</div>
+                    <div class="timeline-content">
+                        <h3>Aterriza</h3>
+                        <p>Llegaste a España. Ahora empieza la vida. Te ayudamos con alojamiento, empadronamiento, TIE,
+                            banco, seguro y comunidad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       SECTION 5 — PACKAGES & PRICING
+       ============================================ -->
+    <section class="pricing-section" id="paquetes">
+        <div class="container">
+            <h2 class="fade-in">Elige el nivel de acompañamiento que necesitas</h2>
+            <p class="fade-in">Todos los paquetes incluyen transparencia total de costos. Lo que pagas aquí es todo lo
+                que pagas.</p>
+
+            <div class="pricing-grid stagger-children">
+                <!-- Explora -->
+                <div class="pricing-card fade-in">
+                    <h3>Explora</h3>
+                    <p class="card-tagline">Descubre si España es tu camino</p>
+                    <div class="card-price">Gratis<span class="price-label">0 €</span></div>
+                    <ul class="pricing-features">
+                        <li>Diagnóstico de perfil personalizado</li>
+                        <li>Shortlist de grados y universidades</li>
+                        <li>Explicación de pasos para tu caso</li>
+                        <li>Sesión de 20 min por videollamada</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary open-modal">Reservar sesión gratuita</a>
+                </div>
+
+                <!-- Accede -->
+                <div class="pricing-card fade-in">
+                    <h3>Accede</h3>
+                    <p class="card-tagline">Tu estrategia de admisión, sin errores</p>
+                    <div class="card-price">Desde 300€</div>
+                    <ul class="pricing-features">
+                        <li>Todo lo incluido en Explora</li>
+                        <li>Estrategia de acceso a públicas y privadas</li>
+                        <li>Acompañamiento en homologación/acreditación</li>
+                        <li>Revisión de documentación</li>
+                        <li>Preinscripción en 3–5 universidades</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary open-modal">Comenzar con Accede</a>
+                </div>
+
+                <!-- Vuela -->
+                <div class="pricing-card fade-in">
+                    <h3>Vuela</h3>
+                    <p class="card-tagline">Tu visado, bien hecho desde el principio</p>
+                    <div class="card-price">Desde 250€</div>
+                    <ul class="pricing-features">
+                        <li>Checklist personalizada de documentos</li>
+                        <li>Revisión exhaustiva de documentos</li>
+                        <li>Preparación para cita consular</li>
+                        <li>Seguimiento hasta resolución</li>
+                        <li>Tasas oficiales aparte</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary open-modal">Gestionar mi visado</a>
+                </div>
+
+                <!-- Aterriza -->
+                <div class="pricing-card fade-in">
+                    <h3>Aterriza</h3>
+                    <p class="card-tagline">Llega, instálate y empieza con confianza</p>
+                    <div class="card-price">Desde 250€</div>
+                    <ul class="pricing-features">
+                        <li>Búsqueda y filtro de alojamiento</li>
+                        <li>Guía de empadronamiento y TIE</li>
+                        <li>Guía de banco, SIM y seguro</li>
+                        <li>Acceso a comunidad ViaEdu en España</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary open-modal">Preparar mi llegada</a>
+                </div>
+
+                <!-- Todo el Camino (Featured) -->
+                <div class="pricing-card featured fade-in">
+                    <span class="pricing-badge">⭐ El más completo</span>
+                    <h3>Todo el Camino</h3>
+                    <p class="card-tagline">De Colombia al campus. Sin perderte nada.</p>
+                    <div class="card-price">Desde 800€</div>
+                    <ul class="pricing-features">
+                        <li>Accede + Vuela + Aterriza completos</li>
+                        <li>Seguimiento 3 meses post-llegada</li>
+                        <li>Acceso a comunidad y mentores</li>
+                        <li>Simulación de coste total del proyecto</li>
+                        <li>Priority support dedicado</li>
+                    </ul>
+                    <a href="#" class="btn btn-accent open-modal">Quiero acompañamiento completo</a>
+                </div>
+            </div>
+
+            <p class="pricing-note fade-in">Los precios varían según perfil y complejidad. En tu diagnóstico gratuito te
+                damos el precio exacto de tu caso. Sin sorpresas.</p>
+
+            <div class="comparison-toggle fade-in">
+                <button id="toggleComparison">Ver comparación detallada de todos los paquetes →</button>
+            </div>
+
+            <div class="comparison-table" id="comparisonTable">
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Explora</th>
+                                <th>Accede</th>
+                                <th>Vuela</th>
+                                <th>Aterriza</th>
+                                <th>Todo el Camino</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Diagnóstico de perfil</td>
+                                <td class="check">✓</td>
+                                <td class="check">✓</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Shortlist universidades</td>
+                                <td class="check">✓</td>
+                                <td class="check">✓</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Estrategia de admisión</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Homologación / acreditación</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Preinscripción</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Gestión de visado</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Preparación consular</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Alojamiento</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                                <td class="check">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Instalación en España</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                                <td class="check">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Comunidad ViaEdu</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                                <td class="check">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Seguimiento post-llegada</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓ (3 meses)</td>
+                            </tr>
+                            <tr>
+                                <td>Priority support</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="cross">—</td>
+                                <td class="check">✓</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       ETAPA 2 — BLOQUE 1: EL CAMINO (ESTANCIA)
+       ============================================ -->
+    <section class="process-section etapa2-process" id="como-funciona-2">
+        <div class="container">
+            <h2 class="fade-in">Ya estás en España.<br>Ahora quédate sin preocupaciones.</h2>
+            <p class="etapa2-subtitle fade-in">Gestiona tu estancia, renueva a tiempo y construye tu futuro aquí.</p>
+            <div class="timeline stagger-children">
+                <!-- Step 1 -->
+                <div class="timeline-step fade-in">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h3>Ordénate</h3>
+                        <p>Ya llegaste. Toca ponerse en regla desde dentro. Empadronamiento, Certificado Digital y
+                            Cl@ve. Las dos herramientas que te dan autonomía real para gestionar cualquier trámite en
+                            España sin depender de nadie.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="timeline-step fade-in">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h3>Renueva</h3>
+                        <p>Tu NIE no se renueva solo. Y los plazos no esperan. Te acompañamos en todo el proceso de
+                            renovación: documentación, cita, presentación y seguimiento. Si necesitas viajar mientras
+                            está en trámite, accedes a la Autorización de Regreso con un 70% de descuento.</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="timeline-step fade-in">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h3>Crece</h3>
+                        <p>Tu estancia puede ser la puerta a algo más grande. Prácticas legales, becas, cambio de
+                            centro. Te ayudamos a sacarle partido académico y profesional a tu tiempo en España, sin
+                            poner en riesgo tu situación legal.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="timeline-step fade-in">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h3>Protégete</h3>
+                        <p>Un seguro inadecuado puede tumbar tu renovación. Revisamos tu póliza actual y te orientamos
+                            para tener la cobertura correcta según los requisitos de Extranjería. Sin venderte nada que
+                            no necesites.</p>
+                    </div>
+                </div>
+                <!-- Step 5 -->
+                <div class="timeline-step fade-in">
+                    <div class="timeline-number">5</div>
+                    <div class="timeline-content">
+                        <h3>Transita</h3>
+                        <p>Cuando estudiar ya no es suficiente y quieres quedarte de verdad. Con nuestra red de
+                            colaboradores especializados, analizamos tu perfil y te acompañamos en el proceso de
+                            modificación de residencia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       ETAPA 2 — BLOQUE 2: PAQUETES (ESTANCIA)
+       ============================================ -->
+    <section class="pricing-section etapa2-pricing" id="paquetes-2">
+        <div class="container">
+            <h2 class="fade-in">Elige cómo quieres quedarte</h2>
+            <p class="fade-in">Todos los paquetes incluyen transparencia total de costos. Lo que pagas aquí es todo lo
+                que pagas.</p>
+
+            <div class="pricing-grid stagger-children">
+                <!-- Explora -->
+                <div class="pricing-card fade-in">
+                    <h3>Explora</h3>
+                    <p class="card-tagline">¿Tienes dudas sobre tu situación actual?</p>
+                    <div class="card-price">Gratis<span class="price-label">0 €</span></div>
+                    <ul class="pricing-features">
+                        <li>Diagnóstico de tu situación legal en España</li>
+                        <li>Revisión de plazos y próximos vencimientos</li>
+                        <li>Explicación de tus opciones reales</li>
+                        <li>Sesión de 20 min por videollamada</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary open-modal">Reservar sesión gratuita</a>
+                </div>
+
+                <!-- Ordénate -->
+                <div class="pricing-card fade-in">
+                    <h3>Ordénate</h3>
+                    <p class="card-tagline">Las bases para gestionar tu vida en España con autonomía</p>
+                    <div class="card-price">Desde 79€</div>
+                    <ul class="pricing-features">
+                        <li>Todo lo incluido en Explora</li>
+                        <li>Guía de empadronamiento personalizada por municipio</li>
+                        <li>Gestión de Certificado Digital y Cl@ve</li>
+                        <li>Mini-guía de uso para tramitar tus propios trámites online</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary open-modal">Comenzar con Ordénate</a>
+                </div>
+
+                <!-- Renueva -->
+                <div class="pricing-card fade-in">
+                    <h3>Renueva</h3>
+                    <p class="card-tagline">Tu renovación, sin errores y sin sorpresas</p>
+                    <div class="card-price">Desde 269€</div>
+                    <ul class="pricing-features">
+                        <li>Todo lo incluido en Ordénate</li>
+                        <li>Revisión de requisitos y documentación</li>
+                        <li>Gestión de cita previa</li>
+                        <li>Preparación y presentación de la solicitud</li>
+                        <li>Seguimiento hasta resolución</li>
+                        <li>Alerta de próximos plazos</li>
+                        <li>Orientación sobre becas y ayudas disponibles</li>
+                        <li>Revisión de seguro médico para renovación</li>
+                        <li>En caso de necesitar Autorización de Regreso, accedes con un 70% de descuento</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary open-modal">Gestionar mi renovación</a>
+                </div>
+
+                <!-- Crece -->
+                <div class="pricing-card fade-in">
+                    <h3>Crece</h3>
+                    <p class="card-tagline">Renueva y construye tu proyecto en España</p>
+                    <div class="card-price">Desde 299€</div>
+                    <ul class="pricing-features">
+                        <li>Todo lo incluido en Renueva</li>
+                        <li>Asesoramiento de prácticas (compatibilidad legal + estrategia profesional)</li>
+                        <li>Estudio de viabilidad para modificación de residencia (con red de colaboradores
+                            especializados)</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary open-modal">Comenzar con Crece</a>
+                </div>
+
+                <!-- Todo el Camino (Featured) -->
+                <div class="pricing-card featured fade-in">
+                    <span class="pricing-badge">⭐ El más completo</span>
+                    <h3>Todo el Camino</h3>
+                    <p class="card-tagline">De estudiante a residente. Sin perderte nada.</p>
+                    <div class="card-price">Desde 349€</div>
+                    <ul class="pricing-features">
+                        <li>Todo lo incluido en Crece</li>
+                        <li>Acompañamiento en cambio de centro si aplica</li>
+                        <li>Gestor asignado durante todo el proceso</li>
+                        <li>Seguimiento de todos tus plazos durante 12 meses</li>
+                        <li>Priority support dedicado</li>
+                    </ul>
+                    <a href="#" class="btn btn-accent open-modal">Quiero acompañamiento completo</a>
+                </div>
+            </div>
+
+            <p class="pricing-note fade-in">Los precios varían según perfil y complejidad. En tu diagnóstico gratuito te
+                damos el precio exacto de tu caso. Sin sorpresas.</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+       SECTION 6 — TESTIMONIALS
+       ============================================ -->
+    <section class="testimonials-section" id="testimonios">
+        <div class="container">
+            <h2 class="fade-in">Ellos ya están viviendo en España.<br>Antes estaban en tu lugar.</h2>
+            <div class="testimonials-grid stagger-children">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">D</div>
+                        <div class="testimonial-info">
+                            <div class="name">Daniela, 21 años</div>
+                            <div class="route">Medellín → Valencia</div>
+                            <div class="degree">Grado en ADE · Universitat de València</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Llevaba 6 meses intentando entender cómo entrar a una universidad
+                        española pública con mi bachillerato colombiano. Cada cosa que leía me confundía más. Con ViaEdu
+                        en la primera sesión entendí exactamente qué ruta tenía que tomar, qué documentos necesitaba y
+                        cuánto iba a costar todo. En 4 meses tenía la admisión en la Universitat de València. Ahora
+                        estoy en segundo año de ADE y no puedo imaginar haberlo hecho sola."</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">S</div>
+                        <div class="testimonial-info">
+                            <div class="name">Sebastián, 22 años</div>
+                            <div class="route">Bogotá → Madrid</div>
+                            <div class="degree">Grado en Ingeniería · UC3M</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Lo que más me convenció fue que desde el principio me dijeron
+                        exactamente cuánto iba a costar vivir en Madrid mes a mes, cuánto era la matrícula real y cuánto
+                        eran los honorarios de ViaEdu. Nada de letra pequeña. Mis papás quedaron tranquilos desde esa
+                        primera llamada. El proceso del visado que parecía imposible lo resolvimos en un mes."</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">L</div>
+                        <div class="testimonial-info">
+                            <div class="name">Lucía y su mamá, 19 años</div>
+                            <div class="route">Cali → Barcelona</div>
+                            <div class="degree">Grado en Comunicación · UPF</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Como mamá, lo que más me preocupaba era que mi hija llegara a Barcelona
+                        sin conocer a nadie. ViaEdu la ayudó a encontrar su piso, la acompañaron en el empadronamiento y
+                        la integraron a una comunidad de estudiantes colombianos. Me llamaron el día que llegó para
+                        confirmar que todo había salido bien. Eso no tiene precio."</p>
+                </div>
+            </div>
+
+            <!-- Video Testimonial -->
+            <div class="video-testimonial fade-in">
+                <div class="video-placeholder">
+                    <div class="play-btn"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       SECTION 7 — COST SIMULATOR
+       ============================================ -->
+    <section class="simulator-section" id="simulador">
+        <div class="container">
+            <h2 class="fade-in">¿Cuánto cuesta realmente estudiar en España?</h2>
+            <p class="section-subtitle fade-in">Sin letra pequeña. Con números reales. Personalizado para tu caso.</p>
+
+            <div class="simulator-card fade-in">
+                <div class="simulator-step">
+                    <label for="simCity">1. Selecciona ciudad</label>
+                    <select id="simCity">
+                        <option value="">— Elige una ciudad —</option>
+                        <option value="madrid">Madrid</option>
+                        <option value="barcelona">Barcelona</option>
+                        <option value="valencia">Valencia</option>
+                        <option value="sevilla">Sevilla</option>
+                        <option value="malaga">Málaga</option>
+                        <option value="otra">Otra ciudad</option>
+                    </select>
+                </div>
+
+                <div class="simulator-step">
+                    <label>2. Tipo de universidad</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="uniType" id="uniPublic" value="publica">
+                            <label for="uniPublic">Pública</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="uniType" id="uniPrivate" value="privada">
+                            <label for="uniPrivate">Privada</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="uniType" id="uniUnsure" value="nosabe">
+                            <label for="uniUnsure">No lo sé aún</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="simulator-step">
+                    <label>3. Duración del grado</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="duration" id="dur4" value="4">
+                            <label for="dur4">4 años</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="duration" id="dur5" value="5">
+                            <label for="dur5">5 años</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="simulator-step">
+                    <label>4. ¿Tienes alojamiento familiar en España?</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" name="housing" id="housYes" value="si">
+                            <label for="housYes">Sí</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="housing" id="housNo" value="no">
+                            <label for="housNo">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="simulator-result" id="simResult">
+                    <div class="result-row">
+                        <span class="label">Matrícula anual estimada</span>
+                        <span class="value" id="resMatricula">—</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Alojamiento / mes</span>
+                        <span class="value" id="resAlojamiento">—</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Manutención / mes</span>
+                        <span class="value" id="resManut">—</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Trámites (visado, documentos)</span>
+                        <span class="value" id="resTramites">—</span>
+                    </div>
+                    <div class="result-row">
+                        <span class="label">Honorarios ViaEdu</span>
+                        <span class="value" id="resViaEdu">—</span>
+                    </div>
+                    <div class="result-total">
+                        <span class="label">TOTAL ESTIMADO AÑO 1</span>
+                        <span class="value" id="resTotal">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="simulator-cta fade-in">
+                <a href="#" class="btn btn-primary open-modal">Recibe una simulación personalizada en tu diagnóstico
+                    gratuito</a>
+            </div>
+            <p class="simulator-note fade-in">Estos son rangos reales basados en experiencia directa. Tu diagnóstico
+                gratuito incluye una simulación precisa para tu perfil específico.</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+       SECTION 8 — ABOUT VIAEDU
+       ============================================ -->
+    <section class="about-section" id="sobre-viaedu">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="fade-in">Nacimos para responder la pregunta que nadie sabía contestarte bien.</h2>
+                    <p class="fade-in">ViaEdu existe porque el proceso de estudiar en España siendo latinoamericano es
+                        más posible de lo que parece — pero está lleno de información confusa, pasos que nadie explica
+                        con claridad y miedos que nadie valida.</p>
+                    <p class="fade-in">Somos especialistas en el camino Colombia → España. Conocemos el sistema
+                        colombiano de bachillerato, las rutas reales de acceso a universidades españolas, los acuerdos
+                        bilaterales, los trámites de visado y lo que significa llegar a una ciudad nueva sin conocer a
+                        nadie.</p>
+                    <p class="fade-in">No somos una agencia de todo para todos. Somos los más especializados en este
+                        camino específico. Y eso marca la diferencia.</p>
+                </div>
+                <div class="about-values-wrapper">
+                    <div class="about-values stagger-children">
+                        <div class="about-value fade-in">
+                            <div class="value-icon">🔍</div>
+                            <div>
+                                <h3>Especialización profunda</h3>
+                                <p>Solo grados universitarios en España para estudiantes latinoamericanos. Nada más.</p>
+                            </div>
+                        </div>
+                        <div class="about-value fade-in">
+                            <div class="value-icon">💬</div>
+                            <div>
+                                <h3>Transparencia total</h3>
+                                <p>Costes reales. Procesos reales. Sin letra pequeña.</p>
+                            </div>
+                        </div>
+                        <div class="about-value fade-in">
+                            <div class="value-icon">🤝</div>
+                            <div>
+                                <h3>Acompañamiento real</h3>
+                                <p>Estamos contigo desde la primera duda hasta el primer mes de clases.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       SECTION 9 — FAQ
+       ============================================ -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2 class="fade-in">Las preguntas que todos hacen.<br>Respondidas sin rodeos.</h2>
+            <div class="faq-list fade-in">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        ¿Puedo estudiar en una universidad pública en España con mi bachillerato colombiano?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Sí. Desde 2023 existe la vía de acceso mediante el Título de
+                            Bachiller homologado o mediante la prueba de competencias específicas (PCE/UNEDasiss). La
+                            ruta depende de tu perfil, notas y universidad objetivo. En tu diagnóstico gratuito te
+                            explicamos exactamente qué aplica para tu caso.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        ¿Necesito homologar mi título de bachillerato colombiano?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">No siempre. Muchas universidades privadas aceptan el bachillerato
+                            colombiano directamente, y para las públicas existen vías alternativas que evitan o aceleran
+                            la homologación. Esta es precisamente una de las áreas donde más ahorramos tiempo a nuestros
+                            estudiantes.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        ¿Cuánto tiempo tarda todo el proceso?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Entre 6 y 12 meses desde la primera consulta hasta el inicio de
+                            clases, dependiendo del calendario académico y la vía de acceso elegida. Te damos un
+                            cronograma personalizado desde la primera sesión.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        ¿Pueden garantizar que me aceptarán en una universidad?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">No garantizamos resultados que dependen de terceros — las
+                            universidades tienen sus propios criterios de selección. Lo que sí garantizamos es que tu
+                            documentación, estrategia y proceso serán los más sólidos posibles. Y eso marca una gran
+                            diferencia en las probabilidades de éxito.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        ¿Puedo trabajar mientras estudio en España?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Sí. El visado de estudiante en España permite trabajar hasta 30
+                            horas semanales en actividades compatibles con los estudios. Te explicamos las opciones y
+                            regulaciones en detalle durante el proceso.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        ¿Qué pasa si el visado me lo rechazan?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Es raro cuando la documentación está correctamente preparada — y
+                            es exactamente para eso que existimos. Si por alguna razón hay un problema, te acompañamos
+                            en el proceso de respuesta y apelación sin coste adicional.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">
+                        ¿ViaEdu tiene acuerdos con universidades? ¿Eso afecta su objetividad?
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Sí, tenemos acuerdos con algunas universidades privadas que nos
+                            permiten, en ciertos casos, ofrecer el paquete Explora sin costo para el estudiante. Siempre
+                            te informamos de qué instituciones tienen acuerdo con nosotros. Nuestra recomendación de
+                            universidades se basa en tu perfil — no en nuestros acuerdos.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       SECTION 10 — FINAL CTA
+       ============================================ -->
+    <section class="final-cta-section" id="final-cta">
+        <div class="container">
+            <h2 class="fade-in">Tu plaza en España no va a esperar para siempre.</h2>
+            <p class="section-subtitle fade-in">Los plazos de preinscripción tienen fechas fijas. Las plazas en buenas
+                universidades se llenan. Empieza hoy con una sesión de diagnóstico gratuita de 20 minutos.</p>
+            <a href="#" class="btn btn-accent open-modal fade-in">Reservar mi Diagnóstico Gratuito</a>
+            <p class="final-cta-note fade-in">Sin compromiso. Sin coste. Solo claridad.</p>
+            <p class="urgency-text fade-in">📅 Próximas disponibilidades: esta semana</p>
+
+            <!-- Alternative form -->
+            <div class="final-form fade-in">
+                <h3>¿Prefieres recibir información por email?</h3>
+                <form id="emailForm">
+                    <input type="text" placeholder="Tu nombre completo" required>
+                    <input type="email" placeholder="Tu email" required>
+                    <select>
+                        <option value="">¿Cuándo planeas comenzar?</option>
+                        <option value="este-ano">Este año</option>
+                        <option value="6-12-meses">En 6–12 meses</option>
+                        <option value="explorando">Solo estoy explorando</option>
+                    </select>
+                    <button type="submit" class="btn btn-accent">Recibir información por email</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       SECTION 11 — BLOG PREVIEW
+       ============================================ -->
+    <section class="blog-section" id="blog">
+        <div class="container">
+            <h2 class="fade-in">Lo que necesitas saber para tomar la mejor decisión</h2>
+            <p class="fade-in">Guías reales, escritas por quienes conocen el proceso por dentro.</p>
+            <div class="blog-grid stagger-children">
+                <!-- Article 1 -->
+                <article class="blog-card fade-in">
+                    <div class="blog-card-image" id="blogImg1"></div>
+                    <div class="blog-card-body">
+                        <span class="blog-card-tag">Guía completa</span>
+                        <h3>Cómo entrar a una universidad pública en España siendo colombiano en 2025: la guía
+                            definitiva</h3>
+                        <p>Todo lo que necesitas saber sobre PCE, UNEDasiss, homologación y preinscripción paso a paso.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="blog-card fade-in">
+                    <div class="blog-card-image" id="blogImg2"></div>
+                    <div class="blog-card-body">
+                        <span class="blog-card-tag">Comparativa</span>
+                        <h3>Madrid vs Valencia vs Barcelona: ¿Dónde estudiar y vivir con tu presupuesto?</h3>
+                        <p>Costes reales, calidad de vida, opciones universitarias y comunidad latina en cada ciudad.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="blog-card fade-in">
+                    <div class="blog-card-image" id="blogImg3"></div>
+                    <div class="blog-card-body">
+                        <span class="blog-card-tag">Trámites</span>
+                        <h3>Visado estudiante España para colombianos: todos los documentos que necesitas, sin omisiones
+                        </h3>
+                        <p>La checklist completa, errores comunes y cómo prepararte para la cita consular.</p>
+                    </div>
+                </article>
+            </div>
+            <div class="blog-cta fade-in">
+                <a href="#" class="btn btn-ghost">Ver todas las guías <span class="arrow">→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+       SECTION 12 — FOOTER
+       ============================================ -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand -->
+                <div class="footer-col footer-brand">
+                    <a href="#" class="navbar-logo"><img src="./assets/logo.png" alt="Logo Viiaedu" class="logo-img"
+                            id="logo-footer"></a>
+                    <p class="tagline">Tu camino a Europa empieza aquí.</p>
+                    <div class="footer-socials">
+                        <a href="https://www.instagram.com/viiaedu" class="footer-social-icon" aria-label="Instagram"
+                            target="_blank" rel="noopener noreferrer">📷</a>
+                        <a href="#" class="footer-social-icon social-disabled" aria-label="TikTok"
+                            aria-disabled="true">🎵</a>
+                        <a href="#" class="footer-social-icon social-disabled" aria-label="YouTube"
+                            aria-disabled="true">▶️</a>
+                        <a href="#" class="footer-social-icon social-disabled" aria-label="LinkedIn"
+                            aria-disabled="true">💼</a>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div class="footer-col">
+                    <h4>Servicios</h4>
+                    <a href="#paquetes">Explora (Gratis)</a>
+                    <a href="#paquetes">Accede</a>
+                    <a href="#paquetes">Vuela</a>
+                    <a href="#paquetes">Aterriza</a>
+                    <a href="#paquetes">Todo el Camino</a>
+                </div>
+
+                <!-- Resources -->
+                <div class="footer-col">
+                    <h4>Recursos</h4>
+                    <a href="#blog">Blog</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#simulador">Simulador de Costes</a>
+                    <a href="#sobre-viaedu">Sobre ViaEdu</a>
+                    <a href="#testimonios">Testimonios</a>
+                </div>
+
+                <!-- Contact -->
+                <div class="footer-col footer-contact">
+                    <h4>Contacto</h4>
+                    <p>¿Prefieres escribirnos?</p>
+                    <a href="https://wa.me/34600000000" class="btn btn-whatsapp">💬 WhatsApp</a>
+                    <p style="margin-top: 0.75rem;">✉️ info@viaedu.es</p>
+                    <p>🕐 Lunes a viernes, 9h–19h (hora España)</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2025 ViaEdu · Todos los derechos reservados</span>
+                <div class="footer-bottom-links">
+                    <a href="#">Política de Privacidad</a>
+                    <a href="#">Aviso Legal</a>
+                </div>
+                <p class="footer-disclaimer">ViaEdu es una agencia independiente. No somos parte de ninguna institución
+                    educativa.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+       WHATSAPP FLOATING BUTTON
+       ============================================ -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/34600000000" target="_blank" class="whatsapp-float-btn"
+            aria-label="Escríbenos por WhatsApp">
+            💬
+        </a>
+        <div class="whatsapp-tooltip">¿Tienes dudas? Escríbenos ahora</div>
+    </div>
+
+    <!-- ============================================
+       COOKIE BANNER
+       ============================================ -->
+    <div class="cookie-banner" id="cookieBanner">
+        <p>Usamos cookies para mejorar tu experiencia. Al continuar navegando, aceptas nuestra política de cookies.</p>
+        <button class="btn btn-accent" id="acceptCookies">Aceptar</button>
+    </div>
+
+    <!-- ============================================
+       DIAGNOSTIC MODAL
+       ============================================ -->
+    <div class="modal-overlay" id="diagnosticModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2>Tu Diagnóstico Gratuito</h2>
+            <p class="modal-subtitle">Completa este formulario y agendamos tu sesión de 20 minutos. Sin compromiso.</p>
+            <form class="modal-form" id="diagnosticForm">
+                <div class="form-group">
+                    <label for="diagName">Nombre completo</label>
+                    <input type="text" id="diagName" placeholder="Tu nombre y apellido" required>
+                </div>
+                <div class="form-group">
+                    <label for="diagCity">Ciudad de Colombia</label>
+                    <select id="diagCity">
+                        <option value="">— Selecciona tu ciudad —</option>
+                        <option>Bogotá</option>
+                        <option>Medellín</option>
+                        <option>Cali</option>
+                        <option>Barranquilla</option>
+                        <option>Bucaramanga</option>
+                        <option>Pereira</option>
+                        <option>Manizales</option>
+                        <option>Cartagena</option>
+                        <option>Otra</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="diagAge">Edad / Año actual</label>
+                    <select id="diagAge">
+                        <option value="">— Selecciona —</option>
+                        <option>Estoy en 10°</option>
+                        <option>Estoy en 11°</option>
+                        <option>Ya terminé el bachillerato</option>
+                        <option>Estoy estudiando otra carrera</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="diagArea">¿Qué área te interesa estudiar?</label>
+                    <input type="text" id="diagArea" placeholder="Ej: Administración, Ingeniería, Medicina...">
+                </div>
+                <div class="form-group">
+                    <label for="diagUni">¿Ya tienes universidad o grado en mente?</label>
+                    <input type="text" id="diagUni" placeholder="Ej: Universidad de Valencia, ADE">
+                </div>
+                <div class="form-group">
+                    <label for="diagWhen">¿Cuándo planeas comenzar?</label>
+                    <select id="diagWhen">
+                        <option value="">— Selecciona —</option>
+                        <option>Este año</option>
+                        <option>En 6–12 meses</option>
+                        <option>Solo estoy explorando</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="diagDuda">¿Cuál es tu mayor duda o preocupación ahora mismo?</label>
+                    <textarea id="diagDuda" placeholder="Cuéntanos, estamos para ayudarte..." rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="diagSource">¿Cómo nos encontraste?</label>
+                    <select id="diagSource">
+                        <option value="">— Selecciona —</option>
+                        <option>Instagram</option>
+                        <option>TikTok</option>
+                        <option>YouTube</option>
+                        <option>Recomendación</option>
+                        <option>Google</option>
+                        <option>Colegio</option>
+                        <option>Otro</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Agendar mi Diagnóstico Gratuito</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
