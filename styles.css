@@ -1355,6 +1355,12 @@ h3 {
   margin-top: var(--space-lg);
 }
 
+.simulator-cta .btn {
+  white-space: normal;
+  text-align: center;
+  max-width: 100%;
+}
+
 .simulator-note {
   text-align: center;
   font-size: var(--fs-xs);
